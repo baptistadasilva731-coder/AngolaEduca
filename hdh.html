@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="AO_EDUCA — Plataforma gratuita de cursos online para angolanos. Aprenda, cresça e obtenha o seu certificado."/>
+  <meta name="keywords" content="cursos online Angola, educação gratuita Angola, aprender online Luanda"/>
+  <title>EDUCA_ANGOLA — Educação Gratuita para Angola</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── SPINNER OVERLAY ── -->
+<div class="spinner-overlay" id="loadingSpinner" style="display:none">
+  <div class="spinner-box">
+    <div class="spinner-border" style="color:var(--red);width:48px;height:48px" role="status"></div>
+    <p style="margin-top:16px;font-weight:600;font-family:var(--font-display)">A processar...</p>
+  </div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#" onclick="AO_EDUCA.app.showPage('home')">
+      <span class="ao">ANGOLA</span><span class="edu">_EDUCA</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#" onclick="AO_EDUCA.app.showPage('home')">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="AO_EDUCA.app.showPage('courses')">Cursos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="document.getElementById('aboutSection').scrollIntoView({behavior:'smooth'})">Sobre</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <!-- Guest Nav -->
+        <div id="guestNav" class="d-flex gap-2">
+          <button onclick="showAuthModal('login')" style="background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:white;border-radius:50px;padding:8px 20px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.3)';this.style.color='white'">Entrar</button>
+          <button onclick="showAuthModal('register')" style="background:var(--red);border:none;color:white;border-radius:50px;padding:8px 20px;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='#a80001'" onmouseout="this.style.background='var(--red)'">Registar Grátis</button>
+        </div>
+        <!-- User Nav -->
+        <div id="userNav" class="d-flex align-items-center gap-2 d-none">
+          <div id="adminNav" class="d-none">
+            <button onclick="AO_EDUCA.app.showPage('admin')" style="background:var(--gold);border:none;color:var(--black);border-radius:50px;padding:8px 20px;font-weight:700;font-size:13px;cursor:pointer">⚙ Admin</button>
+          </div>
+          <button onclick="AO_EDUCA.app.showPage('certificates')" style="background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:white;border-radius:50px;padding:8px 16px;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.3)';this.style.color='white'">🏆 Certificados</button>
+          <button onclick="AO_EDUCA.app.showPage('dashboard')" style="background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:white;border-radius:50px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.3)';this.style.color='white'">👤 <span id="navUserName">Conta</span></button>
+          <button onclick="AO_EDUCA.app.logout()" style="background:transparent;border:none;color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;padding:8px">Sair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGINA: DE INICIO ═══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-pattern"></div>
+    <div class="container position-relative" style="z-index:2">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-badge">Educação 100% Gratuita</div>
+          <h1 class="hero-title">Aprende. Cresce.<br><span class="highlight">Constrói Angola.</span></h1>
+          <p class="hero-subtitle">A plataforma de cursos online gratuita para todos os angolanos. Do Cuando Cubango ao Cabinda, o conhecimento chega até si.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#" class="btn-hero-primary" onclick="AO_EDUCA.app.showPage('courses')">Explorar Cursos →</a>
+            <a href="#" class="btn-hero-secondary" onclick="showAuthModal('register')">Registar Grátis</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="hero-stat-num">6+</div><div class="hero-stat-label">Cursos Gratuitos</div></div>
+            <div><div class="hero-stat-num">18</div><div class="hero-stat-label">Províncias</div></div>
+            <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Online & Grátis</div></div>
+          </div>
+        </div>
+        <div class="col-lg-5 offset-lg-1 d-none d-lg-block">
+          <div class="hero-card-float">
+            <p style="color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Cursos em Destaque</p>
+            <div class="course-mini"><div class="course-mini-icon" style="background:rgba(21,101,192,0.2)">🐍</div><div><div class="course-mini-title">Programação com Python</div><div class="course-mini-meta">245 alunos • 24h</div></div></div>
+            <div class="course-mini"><div class="course-mini-icon" style="background:rgba(230,81,0,0.2)">📱</div><div><div class="course-mini-title">Marketing Digital em Angola</div><div class="course-mini-meta">189 alunos • 18h</div></div></div>
+            <div class="course-mini"><div class="course-mini-icon" style="background:rgba(106,27,154,0.2)">🇬🇧</div><div><div class="course-mini-title">Inglês para Negócios</div><div class="course-mini-meta">312 alunos • 30h</div></div></div>
+            <div class="course-mini"><div class="course-mini-icon" style="background:rgba(27,94,32,0.2)">🏥</div><div><div class="course-mini-title">Saúde Pública e Primeiros Socorros</div><div class="course-mini-meta">421 alunos • 12h</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="angola-divider"></div>
+
+  <!-- FEATURES -->
+  <section class="py-5 bg-cream" id="aboutSection">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">Por que escolher a AO_EDUCA?</div>
+        <h2 class="section-title">Educação para todos,<br>em qualquer lugar de Angola</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-icon-wrap fi-red">🆓</div>
+          <h5 style="font-family:var(--font-display);font-weight:700;margin-bottom:8px">Totalmente Gratuito</h5>
+          <p style="color:var(--gray-600);font-size:14px">Todos os cursos são 100% gratuitos. Sem mensalidades, sem taxas ocultas. O conhecimento pertence a todos.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-icon-wrap fi-gold">🏆</div>
+          <h5 style="font-family:var(--font-display);font-weight:700;margin-bottom:8px">Certificado Oficial</h5>
+          <p style="color:var(--gray-600);font-size:14px">Ao concluir cada curso recebe um certificado digital verificável com código único de autenticidade.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-icon-wrap fi-blue">🇦🇴</div>
+          <h5 style="font-family:var(--font-display);font-weight:700;margin-bottom:8px">Feito para Angola</h5>
+          <p style="color:var(--gray-600);font-size:14px">Conteúdos adaptados à realidade angolana. Exemplos locais, mercado local, contexto local.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-icon-wrap fi-green">📱</div>
+          <h5 style="font-family:var(--font-display);font-weight:700;margin-bottom:8px">Aprende Offline</h5>
+          <p style="color:var(--gray-600);font-size:14px">Aceda aos materiais mesmo com internet limitada. Compatível com qualquer dispositivo, do telemóvel ao computador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="background:var(--black);padding:60px 0">
+    <div class="container text-center">
+      <p style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:white;margin-bottom:20px">Pronto para começar a aprender? <span style="color:var(--gold)">É grátis.</span></p>
+      <button onclick="AO_EDUCA.app.showPage('courses')" class="btn-hero-primary" style="font-size:1.1rem;padding:16px 40px">Ver Todos os Cursos →</button>
+    </div>
+  </section>
+
+  <!-- PROVINCES BANNER -->
+  <section style="background:var(--red);padding:24px 0">
+    <div class="container text-center">
+      <p style="color:white;margin:0;font-weight:500;font-size:15px">🇦🇴 Disponível nas 18 províncias de Angola — Luanda • Benguela • Huambo • Huíla • Cabinda • Malanje • Lunda Norte • Bié • Namibe • Moxico • e mais</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="footer-logo"><span style="color:var(--red)">ANGOLA</span><span style="color:var(--gold)">_EDUCA</span></div>
+          <p style="font-size:14px;margin-bottom:16px">A primeira plataforma de educação gratuita e online criada especificamente para o povo angolano.</p>
+          <div class="ao-flag">🇦🇴 <span style="font-size:13px">Orgulhosamente angolano</span></div>
+        </div>
+        <div class="col-6 col-lg-2 mb-4"><h6>Plataforma</h6><a href="#" onclick="AO_EDUCA.app.showPage('courses')">Cursos</a><a href="#" onclick="showAuthModal('register')">Registar</a><a href="#" onclick="AO_EDUCA.app.showPage('dashboard')">Dashboard</a></div>
+        <div class="col-6 col-lg-2 mb-4"><h6>Categorias</h6><a href="#">Tecnologia</a><a href="#">Negócios</a><a href="#">Idiomas</a><a href="#">Saúde</a></div>
+        <div class="col-lg-4 mb-4">
+          <h6>Credenciais de Teste</h6>
+          <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:16px;font-size:13px">
+            <p style="color:var(--gold);font-weight:700;margin-bottom:8px">⚙ Conta Admin:</p>
+            <p style="margin:0">Email: <code style="color:white">admin@aoeduca.ao</code></p>
+            <p style="margin:4px 0 12px">Senha: <code style="color:white">Admin@2024</code></p>
+            <p style="color:rgba(255,255,255,0.5);font-size:12px">Para criar conta de aluno: use qualquer email válido. BI formato: 000000000AA</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+        
+        <span>© 2026 EDUCA_ANGOLA — Todos os direitos reservados</span>
+        <span>🔒 Dados protegidos com encriptação AES</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ PAGE: COURSES ═══════════ -->
+<div id="page-courses" class="page">
+  <div style="background:var(--black);padding:60px 0">
+    <div class="container">
+      <div class="section-eyebrow" style="color:var(--gold)">Catálogo Completo</div>
+      <h1 class="section-title" style="color:white">Todos os Cursos Gratuitos</h1>
+      <p style="color:rgba(255,255,255,0.6);max-width:500px">Escolha o seu curso, aprenda ao seu ritmo e obtenha o certificado ao completar.</p>
+    </div>
+  </div>
+  <div class="angola-divider"></div>
+  <div class="container py-5">
+    <!-- Filters -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <button onclick="AO_EDUCA.render.coursesCatalog()" style="background:var(--black);color:white;border:none;border-radius:50px;padding:8px 20px;font-weight:600;font-size:13px;cursor:pointer">Todos</button>
+      <button onclick="AO_EDUCA.render.coursesCatalog('tech')" style="background:white;color:var(--black);border:1.5px solid var(--gray-200);border-radius:50px;padding:8px 20px;font-weight:600;font-size:13px;cursor:pointer">💻 Tecnologia</button>
+      <button onclick="AO_EDUCA.render.coursesCatalog('business')" style="background:white;color:var(--black);border:1.5px solid var(--gray-200);border-radius:50px;padding:8px 20px;font-weight:600;font-size:13px;cursor:pointer">📊 Negócios</button>
+      <button onclick="AO_EDUCA.render.coursesCatalog('lingua')" style="background:white;color:var(--black);border:1.5px solid var(--gray-200);border-radius:50px;padding:8px 20px;font-weight:600;font-size:13px;cursor:pointer">🗣 Idiomas</button>
+      <button onclick="AO_EDUCA.render.coursesCatalog('saude')" style="background:white;color:var(--black);border:1.5px solid var(--gray-200);border-radius:50px;padding:8px 20px;font-weight:600;font-size:13px;cursor:pointer">🏥 Saúde</button>
+      <button onclick="AO_EDUCA.render.coursesCatalog('arte')" style="background:white;color:var(--black);border:1.5px solid var(--gray-200);border-radius:50px;padding:8px 20px;font-weight:600;font-size:13px;cursor:pointer">🎨 Arte</button>
+    </div>
+    <div class="row" id="courseGrid">
+      <div class="col-12 text-center py-5"><div class="spinner-border" style="color:var(--red)"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: DASHBOARD ═══════════ -->
+<div id="page-dashboard" class="page">
+  <div style="background:var(--black);padding:40px 0">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <div class="section-eyebrow" style="color:var(--gold)">Área do Aluno</div>
+        <h1 style="color:white;font-family:var(--font-display);font-weight:800;font-size:2rem;margin:0">Meu Painel</h1>
+      </div>
+      <button onclick="AO_EDUCA.app.showPage('courses')" class="btn-hero-secondary" style="padding:10px 24px;font-size:14px">+ Inscrever em Curso</button>
+    </div>
+  </div>
+  <div class="angola-divider"></div>
+  <div class="container py-4" id="dashboardContent"></div>
+</div>
+
+<!-- ═══════════ PAGE: COURSE VIEW ═══════════ -->
+<div id="page-course-view" class="page">
+  <div style="background:var(--black);padding:20px 0">
+    <div class="container d-flex align-items-center gap-3">
+      <button onclick="AO_EDUCA.app.showPage('courses')" style="background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px">← Voltar aos Cursos</button>
+    </div>
+  </div>
+  <div class="angola-divider"></div>
+  <div class="container py-4" id="courseViewContent"></div>
+</div>
+
+<!-- ═══════════ PAGE: CERTIFICATES ═══════════ -->
+<div id="page-certificates" class="page">
+  <div style="background:var(--black);padding:60px 0">
+    <div class="container">
+      <div class="section-eyebrow" style="color:var(--gold)">Os Meus Certificados</div>
+      <h1 class="section-title" style="color:white">As Minhas Conquistas</h1>
+    </div>
+  </div>
+  <div class="angola-divider"></div>
+  <div class="container py-5"><div class="row" id="certContent"></div></div>
+</div>
+
+<!-- ═══════════ PAGE: ADMIN ═══════════ -->
+<div id="page-admin" class="page">
+  <div style="background:var(--black);padding:40px 0;border-bottom:3px solid var(--red)">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <div class="section-eyebrow" style="color:var(--gold)">Painel Administrativo</div>
+        <h1 style="color:white;font-family:var(--font-display);font-weight:800;font-size:2rem;margin:0">Administração EDUCA_ANGOLA</h1>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button onclick="AO_EDUCA.render.adminPanel()" style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);color:white;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:600;font-size:13px">🔄 Actualizar</button>
+        <button onclick="AO_EDUCA.actions.exportData()" style="background:var(--gold);border:none;color:var(--black);border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px">⬇ Exportar Dados JSON</button>
+      </div>
+    </div>
+  </div>
+  <div class="container py-4">
+    <div class="row mb-4" id="adminStats"></div>
+
+    <div class="mb-5">
+      <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:16px">👥 Gestão de Utilizadores</h4>
+      <div class="admin-table" id="adminUsersTable"></div>
+    </div>
+
+    <!-- Add Course Section -->
+    <div class="mb-5">
+      <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:16px">➕ Adicionar Novo Curso</h4>
+      <div class="card p-4">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Título do Curso</label><input class="form-control" id="newCourseTitle" placeholder="Ex: Excel Avançado para Negócios"/></div>
+          <div class="col-md-3"><label class="form-label">Categoria</label>
+            <select class="form-select" id="newCourseCategory">
+              <option value="tech">Tecnologia</option><option value="business">Negócios</option>
+              <option value="lingua">Idiomas</option><option value="saude">Saúde</option>
+              <option value="arte">Arte e Design</option><option value="engenharia">Engenharia</option>
+              <option value="arte">Gestão</option><option value="engenharia">Educaçãp</option>
+            </select>
+          </div>
+          <div class="col-md-3"><label class="form-label">Duração</label><input class="form-control" id="newCourseDuration" placeholder="Ex: 16h"/></div>
+          <div class="col-12"><label class="form-label">Descrição</label><textarea class="form-control" id="newCourseDesc" rows="2" placeholder="Descrição breve do curso..."></textarea></div>
+          <div class="col-md-6"><label class="form-label">Instrutor</label><input class="form-control" id="newCourseInstructor" placeholder="Nome do Instrutor"/></div>
+          <div class="col-md-6"><label class="form-label">Imagem do curso</label><input  class="form-control" id="newCourseEmoji" placeholder="Ex: 📊"/></div>
+          <div class="col-12">
+            <button class="btn-primary-main" style="width:auto;padding:12px 32px" onclick="adminAddCourse()">Adicionar Curso</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:16px">🔍 Log de Auditoria</h4>
+      <div class="admin-table" id="adminAuditLog"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ AUTH MODAL ═══════════ -->
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">ANGOLA_EDUCA</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Tab Switcher -->
+        <div class="d-flex gap-2 mb-4">
+          <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Entrar</button>
+          <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Registar</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+          <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" id="loginEmail" placeholder="exemplo@email.com" onkeydown="if(event.key==='Enter')AO_EDUCA.actions.loginSubmit()"/></div>
+          <div class="mb-4"><label class="form-label">Senha</label><input type="password" class="form-control" id="loginPassword" placeholder="A sua senha" onkeydown="if(event.key==='Enter')AO_EDUCA.actions.loginSubmit()"/></div>
+          <button class="btn-primary-main" onclick="AO_EDUCA.actions.loginSubmit()">Entrar na Plataforma</button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="d-none">
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label">Nome Completo</label><input type="text" class="form-control" id="regName" placeholder="Seu nome completo"/></div>
+            <div class="col-12"><label class="form-label">Email</label><input type="email" class="form-control" id="regEmail" placeholder="exemplo@email.com"/></div>
+            <div class="col-md-6"><label class="form-label">Senha</label><input type="password" class="form-control" id="regPassword" placeholder="Mín. 8 chars, 1 maiúsc., 1 número"/></div>
+            <div class="col-md-6"><label class="form-label">Confirmar Senha</label><input type="password" class="form-control" id="regConfirm" placeholder="Repetir senha"/></div>
+            <div class="col-md-6"><label class="form-label">Nº BI Angolano</label><input type="text" class="form-control" id="regBi" placeholder="000000000AA" maxlength="11"/></div>
+            <div class="col-md-6"><label class="form-label">Telemóvel</label><input type="tel" class="form-control" id="regPhone" placeholder="+244 9XX XXX XXX"/></div>
+            <div class="col-12"><label class="form-label">Província</label>
+              <select class="form-select" id="regProvince">
+                <option value="">Seleccione a sua província</option>
+                <option>Luanda</option><option>Benguela</option><option>Huambo</option><option>Huíla</option>
+                <option>Cabinda</option><option>Malanje</option><option>Lunda Norte</option><option>Lunda Sul</option>
+                <option>Bié</option><option>Moxico</option><option>Namibe</option><option>Cuando Cubango</option>
+                <option>Cunene</option><option>Zaire</option><option>Uíge</option><option>Kwanza Norte</option>
+                <option>Kwanza Sul</option><option>Bengo</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button class="btn-secondary-main" onclick="AO_EDUCA.actions.registerSubmit()">Criar Conta Grátis 🎓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- App JS -->
+<script src="js/app.js"></script>
+
+<script>
+function showAuthModal(tab) {
+  const modal = new bootstrap.Modal(document.getElementById('authModal'));
+  modal.show();
+  switchAuthTab(tab);
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('loginForm').classList.toggle('d-none', tab !== 'login');
+  document.getElementById('registerForm').classList.toggle('d-none', tab !== 'register');
+  document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegisterBtn').classList.toggle('active', tab === 'register');
+}
+
+function adminAddCourse() {
+  const sess = AO_EDUCA.session.get();
+  if (!sess || sess.role !== 'admin') return;
+  const title = document.getElementById('newCourseTitle').value.trim();
+  const desc = document.getElementById('newCourseDesc').value.trim();
+  const instructor = document.getElementById('newCourseInstructor').value.trim();
+  const duration = document.getElementById('newCourseDuration').value.trim();
+  const category = document.getElementById('newCourseCategory').value;
+  const emoji = document.getElementById('newCourseEmoji').value.trim() || '📚';
+
+  if (!title || !desc || !instructor) { AO_EDUCA.ui.showToast('Preencha todos os campos obrigatórios.','error'); return; }
+
+  const courses = AO_EDUCA.courses.getAll();
+  const newCourse = {
+    id: AO_EDUCA.crypto.generateId(), title, description: desc, category, duration: duration||'10h',
+    instructor, image: emoji, level: 'Iniciante', students: 0, rating: 5.0,
+    color: '#333', bgColor: '#F4F4F2', tags: [category],
+    lessons: [{ title: 'Aula Introdutória', duration: '15min', content: `Bem-vindo ao curso ${title}. Este curso foi desenvolvido por ${instructor}. ${desc}` }],
+    quiz: [{ q: `O que vai aprender neste curso?`, opts: [title, 'Outra coisa', 'Não sei', 'Nada'], correct: 0 }]
+  };
+  courses.push(newCourse);
+  ANGOLA_EDUCA.courses.save(courses);
+  ANGOLA_EDUCA.audit.log('COURSE_ADD', sess.userId, `Curso "${title}" adicionado`);
+  ANGOLA_EDUCA.ui.showToast(`Curso "${title}" adicionado com sucesso!`, 'success');
+  ['newCourseTitle','newCourseDesc','newCourseInstructor','newCourseDuration','newCourseEmoji'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  ANGOLA_EDUCA.render.adminPanel();
+}
+</script>
+<script src="um.js">
+
+</script>
+</body>
+</html>
